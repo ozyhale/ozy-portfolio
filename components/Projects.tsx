@@ -36,14 +36,19 @@ function CaseStudy({ project }: { project: Project }) {
       {project.stack && project.stack.length > 0 ? (
         <p className="mt-4 text-sm text-teal-300">{project.stack.join(", ")}</p>
       ) : null}
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-4 inline-block text-sm text-teal-300 hover:underline"
-      >
-        View project
-      </a>
+      {project.href ? (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-block text-sm text-teal-300 hover:underline"
+        >
+          View project
+        </a>
+      ) : null}
+      {project.footnote ? (
+        <p className="mt-4 text-xs text-gray-500">{project.footnote}</p>
+      ) : null}
     </article>
   )
 }
@@ -73,14 +78,18 @@ export default function Projects() {
               ) : null}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium hover:text-teal-300"
-                  >
-                    {project.title}
-                  </a>
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium hover:text-teal-300"
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    <p className="font-medium">{project.title}</p>
+                  )}
                   <p className="text-sm text-gray-400">
                     {project.years}
                     {project.archived ? " · Archived" : ""}

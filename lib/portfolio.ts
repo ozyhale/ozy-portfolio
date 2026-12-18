@@ -13,7 +13,8 @@ export type Project = {
   built?: string
   stack?: string[]
   result?: string
-  href: string
+  href?: string
+  footnote?: string
   image?: string
   archived?: boolean
 }
@@ -115,7 +116,7 @@ export const featuredProjects: Project[] = [
     built:
       "A custom CRM system built with PHP and VTiger, a popular CRM software.",
     stack: ["PHP", "VTiger", "JavaScript", "MySQL"],
-    href: "#",
+    footnote: "* This system cannot be shared publicly, the link is not available.",
     image: "/crm.png",
   },
   {
