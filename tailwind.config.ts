@@ -55,7 +55,16 @@ export default {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
-  		}
+  		},
+  		keyframes: {
+  			"caret-blink": {
+  				"0%, 49%": { opacity: "1" },
+  				"50%, 100%": { opacity: "0" },
+  			},
+  		},
+  		animation: {
+  			"caret-blink": "caret-blink 1s step-end infinite",
+  		},
   	}
   },
   plugins: [require("tailwindcss-animate")],
