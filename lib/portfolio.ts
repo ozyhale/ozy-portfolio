@@ -2,7 +2,10 @@ export type ExperienceEntry = {
   company: string
   title: string
   dates: string
+  years: string
   bullets: string[]
+  technologies?: string[]
+  thread?: "dwc-playon"
 }
 
 export type Project = {
@@ -63,20 +66,26 @@ export const experience: ExperienceEntry[] = [
     company: "Annette Pearce, LLC",
     title: "WordPress / Web Developer, Contract",
     dates: "Feb 2025 – Dec 2026",
+    years: "2025-2026",
+    technologies: ["PHP", "WordPress", "Divi 4"],
     bullets: [
-      "Built the site’s core with Divi 4, PHP, and WordPress theme development.",
+      "Built the WordPress site’s theme with PHP as a child of Divi 4 theme builder.",
     ],
   },
   {
     company: "Level Up Recruitment",
     title: "Website Manager / WordPress Developer, Contract",
     dates: "Apr 2025 – May 2025",
+    years: "2025",
+    technologies: ["WordPress", "Divi 4"],
     bullets: ["Worked on the site using Divi 4 theme builder"],
   },
   {
     company: "Ocean Ridge Property",
     title: "WordPress Developer, Contract",
     dates: "Mar 2025 – Apr 2025",
+    years: "2025",
+    technologies: ["WordPress", "Gutenberg", "Google Cloud"],
     bullets: [
       "Moved the previous Guesty Advanced Web site onto WordPress on Google Cloud.",
     ],
@@ -85,6 +94,9 @@ export const experience: ExperienceEntry[] = [
     company: "PlayON! Sports",
     title: "Web Developer",
     dates: "Apr 2023 – Feb 2025",
+    years: "2023-2025",
+    technologies: ["PHP", "Symfony", "WordPress", "Bedrock", "Fluent Forms", "VTiger", "Drupal 10"],
+    thread: "dwc-playon",
     bullets: [
       "Kept the Distributed Website Corporation CRM running after PlayON! Sports acquired the company in 2023.",
       "Maintained RST-WEB, the rSchoolToday site, on WordPress with Bedrock.",
@@ -97,6 +109,9 @@ export const experience: ExperienceEntry[] = [
     company: "Distributed Website Corporation",
     title: "Web Developer",
     dates: "Aug 2014 – Apr 2023",
+    years: "2014-2023",
+    technologies: ["PHP", "VTiger", "Nuxt"],
+    thread: "dwc-playon",
     bullets: [
       "Built Facilities Scheduler in PHP on the company’s custom MVC framework (Aug 2014 – Jan 2020).",
       "Maintained the company CRM on VTiger (Dec 2016 – Feb 2025).",
