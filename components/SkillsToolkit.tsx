@@ -369,19 +369,19 @@ export default function SkillsToolkit() {
         {"// "}
         {profile.role.toUpperCase()}
       </p> */}
-      <h2 id={headingId} className="mb-4 text-7xl font-bold text-center">
+      <h2 id={headingId} className="mb-4 text-4xl md:text-7xl font-bold text-center">
         Developer <span className="text-teal-300">Toolkit</span> 
       </h2>
 
       <ul
         aria-label="HTML, CSS, PHP, WordPress, JavaScript, and MySQL"
-        className="mb-10 flex flex-wrap items-center justify-center gap-8"
+        className="mb-10 flex flex-wrap items-center justify-center gap-3 md:gap-8"
       >
         {toolkitHeadingIcons.map(({ name, Icon }) => (
           <li key={name} className="flex flex-col items-center gap-2">
             <Icon
               aria-hidden="true"
-              className="text-5xl text-white"
+              className="text-3xl md:text-5xl text-white"
             />
             {/* <span className="text-sm text-gray-400">{name}</span> */}
           </li>

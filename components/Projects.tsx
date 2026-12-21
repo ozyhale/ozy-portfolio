@@ -6,7 +6,7 @@ export default function Projects() {
   return (
     <section id="projects" className="scroll-mt-24 px-6 py-20">
       <div className="container mx-auto">
-        <h2 className="mb-8 text-7xl font-bold text-center">Featured <span className="text-teal-300">Work</span></h2>
+        <h2 className="mb-8 text-5xl md:text-7xl font-bold text-center">Featured <span className="text-teal-300">Work</span></h2>
         <p className="mb-10 text-gray-300 text-center">A selection of projects I&apos;ve worked on. Some are live, some are not.</p>
         <FeaturedWork />
 
