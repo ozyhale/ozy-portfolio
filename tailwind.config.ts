@@ -61,9 +61,14 @@ export default {
   				"0%, 49%": { opacity: "1" },
   				"50%, 100%": { opacity: "0" },
   			},
+  			"skill-ticker": {
+  				from: { transform: "translateX(0)" },
+  				to: { transform: "translateX(-50%)" },
+  			},
   		},
   		animation: {
   			"caret-blink": "caret-blink 1s step-end infinite",
+  			"skill-ticker": "skill-ticker 32s linear infinite",
   		},
   	}
   },

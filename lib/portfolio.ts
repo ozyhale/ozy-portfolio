@@ -22,10 +22,27 @@ export type Project = {
   archived?: boolean
 }
 
-export type SkillGroup = {
+export type SkillWorkSource = "featured" | "earlier" | "experience"
+
+export type SkillWork = {
+  title: string
+  source: SkillWorkSource
+  href?: string
+}
+
+export type Skill = {
+  id: string
   name: string
-  tools: string[]
-  proof: string
+  primary?: boolean
+  summary: string
+  related?: string[]
+  work?: SkillWork[]
+}
+
+export type SkillCategory = {
+  id: string
+  name: string
+  skillIds: string[]
 }
 
 export const profile = {
@@ -223,44 +240,296 @@ export const earlierWork: Project[] = [
   },
 ]
 
-export const skillGroups: SkillGroup[] = [
+const toolkitOnly = (name: string) =>
+  `Listed in my professional toolkit. This site does not currently document project work with ${name}.`
+
+export const skills: Skill[] = [
   {
-    name: "Programming Languages",
-    tools: ["PHP", "HTML", "CSS", "JavaScript", "MySQL"],
-    proof: "PHP and MySQL on Facilities Scheduler, the VTiger CRM, and WordPress work.",
-  },
-  {
-    name: "Frameworks and Libraries",
-    tools: [
-      "CakePHP",
-      "CodeIgniter",
-      "Symfony",
-      "Laravel",
-      "Node.js",
-      "React",
-      "Vue",
-      "Next.js",
-      "Nuxt",
-      "Tailwind",
-      "Bootstrap",
-      "jQuery",
-      "Sage",
+    id: "php",
+    name: "PHP",
+    primary: true,
+    summary:
+      "Primary language across 11+ years of production work, including Facilities Scheduler, the VTiger CRM, WordPress themes, and Drupal applications.",
+    related: ["wordpress", "mysql", "javascript", "html", "css", "symfony", "drupal-10", "vtiger", "codeigniter"],
+    work: [
+      { title: "Facilities Scheduler", source: "featured", href: featuredProjects[0].href },
+      { title: "Customer Relationship Management (CRM)", source: "featured" },
+      { title: "4Bite Budget", source: "featured", href: featuredProjects[2].href },
+      { title: "Activity Registration", source: "featured", href: featuredProjects[3].href },
     ],
-    proof: "Symfony on Facilities Scheduler v5. Nuxt on Activity Scheduler.",
   },
   {
-    name: "CMS and CRM",
-    tools: ["WordPress", "Drupal 10", "VTiger", "Divi", "Gutenberg", "WooCommerce"],
-    proof: "WordPress and Divi on contract sites. VTiger from 2016 to 2025. Drupal 10 on Activity Registration.",
+    id: "wordpress",
+    name: "WordPress",
+    primary: true,
+    summary:
+      "Primary CMS for contract sites, the rSchoolToday WordPress site, plugin work, and 4Bite Budget.",
+    related: ["php", "divi", "gutenberg", "tailwind-css", "mysql", "javascript", "html", "css"],
+    work: [
+      { title: "4Bite Budget", source: "featured", href: featuredProjects[2].href },
+      { title: "Ocean Ridge Property", source: "earlier", href: earlierWork[1].href },
+      { title: "Motsai Website", source: "earlier", href: earlierWork[0].href },
+      { title: "rSchoolToday Website", source: "earlier", href: earlierWork[2].href },
+    ],
   },
   {
-    name: "DevOps and Tools",
-    tools: ["Git", "Docker", "Linux", "AWS"],
-    proof: "Git on production work, with Docker and basic Linux administration.",
+    id: "mysql",
+    name: "MySQL",
+    summary:
+      "Used with PHP on Facilities Scheduler, the VTiger CRM, 4Bite Budget, and Activity Registration.",
+    related: ["php", "wordpress", "javascript", "symfony", "drupal-10", "vtiger"],
+    work: [
+      { title: "Facilities Scheduler", source: "featured", href: featuredProjects[0].href },
+      { title: "Customer Relationship Management (CRM)", source: "featured" },
+      { title: "4Bite Budget", source: "featured", href: featuredProjects[2].href },
+      { title: "Activity Registration", source: "featured", href: featuredProjects[3].href },
+    ],
   },
   {
+    id: "javascript",
+    name: "JavaScript",
+    summary:
+      "Used on Facilities Scheduler, the VTiger CRM, 4Bite Budget, and Activity Registration.",
+    related: ["php", "mysql", "html", "css", "wordpress", "tailwind-css"],
+    work: [
+      { title: "Facilities Scheduler", source: "featured", href: featuredProjects[0].href },
+      { title: "Customer Relationship Management (CRM)", source: "featured" },
+      { title: "4Bite Budget", source: "featured", href: featuredProjects[2].href },
+      { title: "Activity Registration", source: "featured", href: featuredProjects[3].href },
+    ],
+  },
+  {
+    id: "html",
+    name: "HTML",
+    summary: "Used with CSS and JavaScript on 4Bite Budget, a WordPress web application.",
+    related: ["css", "javascript", "php", "wordpress", "tailwind-css"],
+    work: [{ title: "4Bite Budget", source: "featured", href: featuredProjects[2].href }],
+  },
+  {
+    id: "css",
+    name: "CSS",
+    summary: "Used with HTML on 4Bite Budget, including Tailwind CSS.",
+    related: ["html", "javascript", "tailwind-css", "wordpress"],
+    work: [{ title: "4Bite Budget", source: "featured", href: featuredProjects[2].href }],
+  },
+  {
+    id: "cakephp",
+    name: "CakePHP",
+    summary: toolkitOnly("CakePHP"),
+  },
+  {
+    id: "codeigniter",
+    name: "CodeIgniter",
+    summary: "Used on Davao City Brgy Directory, a portal of barangay websites built with PHP and CodeIgniter.",
+    related: ["php"],
+    work: [
+      {
+        title: "Davao City Brgy Directory",
+        source: "earlier",
+        href: earlierWork[6].href,
+      },
+    ],
+  },
+  {
+    id: "symfony",
+    name: "Symfony",
+    summary: "Used on Facilities Scheduler v5 from October 2024 to January 2025.",
+    related: ["php", "mysql", "javascript"],
+    work: [{ title: "Facilities Scheduler", source: "featured", href: featuredProjects[0].href }],
+  },
+  {
+    id: "laravel",
+    name: "Laravel",
+    summary: toolkitOnly("Laravel"),
+  },
+  {
+    id: "vue",
+    name: "Vue.js",
+    summary:
+      "Used with Nuxt on the Activity Scheduler frontend from February 2020 to December 2020.",
+    related: ["nuxt", "javascript"],
+    work: [{ title: "Activity Scheduler", source: "experience" }],
+  },
+  {
+    id: "nuxt",
+    name: "Nuxt.js",
+    summary:
+      "Used on the Activity Scheduler frontend from February 2020 to December 2020.",
+    related: ["vue", "javascript"],
+    work: [{ title: "Activity Scheduler", source: "experience" }],
+  },
+  {
+    id: "react",
+    name: "React",
+    summary: toolkitOnly("React"),
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    summary: "Used on Simple Link in Bio, an application inspired by Linktree.",
+    work: [{ title: "Simple Link in Bio", source: "earlier", href: earlierWork[3].href }],
+  },
+  {
+    id: "nodejs",
+    name: "Node.js",
+    summary: toolkitOnly("Node.js"),
+  },
+  {
+    id: "tailwind-css",
+    name: "Tailwind CSS",
+    summary: "Used with CSS on 4Bite Budget.",
+    related: ["css", "html", "wordpress", "php"],
+    work: [{ title: "4Bite Budget", source: "featured", href: featuredProjects[2].href }],
+  },
+  {
+    id: "bootstrap",
+    name: "Bootstrap",
+    summary: toolkitOnly("Bootstrap"),
+  },
+  {
+    id: "jquery",
+    name: "jQuery",
+    summary: toolkitOnly("jQuery"),
+  },
+  {
+    id: "sage",
+    name: "Sage",
+    summary: toolkitOnly("Sage"),
+  },
+  {
+    id: "drupal-10",
+    name: "Drupal 10",
+    summary: "Used on Activity Registration from June 2024 to October 2024.",
+    related: ["php", "mysql", "javascript"],
+    work: [{ title: "Activity Registration", source: "featured", href: featuredProjects[3].href }],
+  },
+  {
+    id: "vtiger",
+    name: "VTiger",
+    summary: "Used on the company CRM from December 2016 to February 2025.",
+    related: ["php", "mysql", "javascript"],
+    work: [{ title: "Customer Relationship Management (CRM)", source: "featured" }],
+  },
+  {
+    id: "divi",
+    name: "Divi",
+    summary: "Used on WordPress contract sites with the Divi 4 theme builder.",
+    related: ["wordpress", "php"],
+    work: [
+      { title: "Motsai Website", source: "earlier", href: earlierWork[0].href },
+      { title: "Annette Pearce, LLC", source: "experience" },
+      { title: "Level Up Recruitment", source: "experience" },
+    ],
+  },
+  {
+    id: "gutenberg",
+    name: "Gutenberg",
+    summary: "Used on Ocean Ridge Property, a WordPress site for a property management company.",
+    related: ["wordpress"],
+    work: [{ title: "Ocean Ridge Property", source: "earlier", href: earlierWork[1].href }],
+  },
+  {
+    id: "woocommerce",
+    name: "WooCommerce",
+    summary: toolkitOnly("WooCommerce"),
+  },
+  {
+    id: "git",
+    name: "Git",
+    summary: "Git on production work, with Docker and basic Linux administration.",
+    related: ["docker", "linux"],
+  },
+  {
+    id: "docker",
+    name: "Docker",
+    summary: "Git on production work, with Docker and basic Linux administration.",
+    related: ["git", "linux"],
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    summary: "Basic Linux administration, alongside Git and Docker on production work.",
+    related: ["git", "docker"],
+  },
+  {
+    id: "aws",
+    name: "AWS",
+    summary: toolkitOnly("AWS"),
+  },
+  {
+    id: "adaptability",
+    name: "Adaptability",
+    summary:
+      "Same products through an acquisition, across PHP, Drupal, Symfony, and WordPress.",
+    related: ["php", "wordpress", "drupal-10", "symfony"],
+  },
+  {
+    id: "problem-solving",
+    name: "Problem-solving",
+    summary:
+      "I enjoy understanding how things work, solving complex problems, and turning ideas into practical solutions.",
+  },
+  {
+    id: "communication",
+    name: "Communication",
+    summary: "Listed among my professional soft skills.",
+  },
+]
+
+export const skillCategories: SkillCategory[] = [
+  {
+    id: "core",
+    name: "Core Technologies",
+    skillIds: ["php", "wordpress", "mysql", "javascript", "html", "css"],
+  },
+  {
+    id: "cms",
+    name: "CMS & CRM",
+    skillIds: ["wordpress", "drupal-10", "vtiger", "divi", "gutenberg", "woocommerce"],
+  },
+  {
+    id: "frameworks",
+    name: "Frameworks & Libraries",
+    skillIds: [
+      "cakephp",
+      "codeigniter",
+      "symfony",
+      "laravel",
+      "vue",
+      "nuxt",
+      "react",
+      "nextjs",
+      "nodejs",
+      "tailwind-css",
+      "bootstrap",
+      "jquery",
+      "sage",
+    ],
+  },
+  {
+    id: "devops",
+    name: "DevOps & Tools",
+    skillIds: ["git", "docker", "linux", "aws"],
+  },
+  {
+    id: "soft",
     name: "Soft Skills",
-    tools: ["Adaptability", "Problem-solving", "Communication"],
-    proof: "Same products through an acquisition, across PHP, Drupal, Symfony, and WordPress.",
+    skillIds: ["adaptability", "problem-solving", "communication"],
   },
+]
+
+export const primarySkillIds = ["php", "wordpress"] as const
+
+export const skillTickerItems = [
+  "PHP",
+  "WordPress",
+  "MySQL",
+  "JavaScript",
+  "Symfony",
+  "Drupal 10",
+  "VTiger",
+  "Nuxt.js",
+  "Tailwind CSS",
+  "Divi",
+  "Gutenberg",
 ]
