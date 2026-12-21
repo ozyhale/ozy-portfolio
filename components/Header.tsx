@@ -8,6 +8,7 @@ import { experience, profile } from "@/lib/portfolio"
 
 const sectionLinks = [
   { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
   { href: "#projects", label: "Work" },
   { href: "#skills", label: "Skills" },
   { href: "/contact", label: "Contact" },
@@ -28,8 +29,9 @@ export default function Header() {
     experience.length > 0
       ? [
           sectionLinks[0],
+          sectionLinks[1],
           { href: "#experience", label: "Experience" },
-          ...sectionLinks.slice(1),
+          ...sectionLinks.slice(2),
         ]
       : sectionLinks
 

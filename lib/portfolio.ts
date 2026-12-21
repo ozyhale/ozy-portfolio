@@ -39,6 +39,13 @@ export const profile = {
   location: "",
   availability: "Open to work",
   resumeUrl: "https://drive.google.com/file/d/1P1wvIheMHU_Pqn7fow9tmwQI-u3u55F_/view?usp=sharing",
+  portrait: "/portrait.jpg",
+  about: [
+    "Hi! I'm Ozy Hale Manipis, a web developer with over 11+ years of experience working across web applications, backend systems, and WordPress development.",
+    "Throughout my career, I've worked with different teams, technologies, and established products. I enjoy understanding how things work, solving complex problems, and turning ideas into practical solutions.",
+    "Beyond development, I'm also passionate about music and creative work, interests that keep me curious and constantly learning."
+  ],
+  aboutBadges: ["11+ Years Experience", "Philippines", "Remote Ready"],
   codeCard: {
     skills: ["PHP", "WordPress", "MySQL"],
     focus: "Long-running production apps",
@@ -116,7 +123,7 @@ export const featuredProjects: Project[] = [
     built:
       "A custom CRM system built with PHP and VTiger, a popular CRM software.",
     stack: ["PHP", "VTiger", "JavaScript", "MySQL"],
-    footnote: "* This system cannot be shared publicly, the link is not available.",
+    footnote: "* Link not available; cannot be shared publicly.",
     image: "/crm.png",
   },
   {
