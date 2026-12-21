@@ -3,12 +3,16 @@
 import Image from "next/image"
 import { X } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
 
 type LightboxImageProps = {
   src: string
   alt: string
   sizes: string
   wrapperClassName: string
+  showHoverHint?: boolean
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
 export default function LightboxImage({
@@ -16,10 +20,20 @@ export default function LightboxImage({
   alt,
   sizes,
   wrapperClassName,
+  showHoverHint = false,
+  open: openProp,
+  onOpenChange,
 }: LightboxImageProps) {
-  const [open, setOpen] = useState(false)
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
+  const isControlled = openProp !== undefined
+  const open = isControlled ? openProp : uncontrolledOpen
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+
+  function setOpen(next: boolean) {
+    if (!isControlled) setUncontrolledOpen(next)
+    onOpenChange?.(next)
+  }
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -44,16 +58,50 @@ export default function LightboxImage({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`View larger image of ${alt}`}
-        className={`relative block cursor-zoom-in overflow-hidden rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 ${wrapperClassName}`}
+        className={cn(
+          "group relative block cursor-zoom-in overflow-hidden rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300",
+          wrapperClassName,
+        )}
       >
-        <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes={sizes}
+          className={cn(
+            "object-cover",
+            showHoverHint &&
+              "transition-transform duration-300 ease-out motion-reduce:transition-none",
+            showHoverHint &&
+              "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]",
+          )}
+        />
+        {showHoverHint ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-0 flex items-end justify-center bg-gray-950/0 pb-3 opacity-0",
+              "transition-[opacity,background-color] duration-200",
+              "[@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-gray-950/50 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100",
+              "group-focus-visible:bg-gray-950/50 group-focus-visible:opacity-100",
+            )}
+          >
+            <span className="rounded-full bg-gray-900/90 px-3 py-1 text-xs font-medium text-teal-200">
+              View screenshot
+            </span>
+          </span>
+        ) : null}
       </button>
 
       {open ? (
         <dialog
           ref={dialogRef}
           aria-label={alt}
-          className="m-auto h-fit w-fit max-h-[92vh] max-w-[92vw] border-0 bg-transparent p-0 text-white outline-none backdrop:bg-black/80"
+          className={cn(
+            "m-auto h-fit w-fit max-h-[92vh] max-w-[92vw] border-0 bg-transparent p-0 text-white outline-none backdrop:bg-black/80",
+            "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200",
+            "motion-safe:backdrop:animate-in motion-safe:backdrop:fade-in motion-safe:backdrop:duration-200",
+          )}
           onClose={() => setOpen(false)}
           onClick={(event) => {
             if (event.target === event.currentTarget) setOpen(false)
